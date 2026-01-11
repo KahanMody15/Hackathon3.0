@@ -4,7 +4,7 @@ const AIInsight = require('../models/AIInsight');
 const AIConversation = require('../models/AIConversation');
 const HealthRecord = require('../models/HealthRecord');
 const Symptom = require('../models/Symptom');
-const { generateHealthResponse } = require('../services/geminiService');
+const { generateHealthResponse } = require("../services/aiAgentService");
 
 const router = express.Router();
 
@@ -80,7 +80,7 @@ async function saveToConversation(conversation, role, content) {
 
 /* ---------------- AI INTERACTION ---------------- */
 
-router.post('/interact', auth, async (req, res) => {
+router.post('/chat', auth, async (req, res) => {
   try {
     const { input, voiceInput } = req.body;
     if (!input) {

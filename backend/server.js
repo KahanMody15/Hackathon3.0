@@ -30,7 +30,7 @@ app.get('/', (req, res) => {
 });
 
 /* ---------- START SERVER ---------- */
-const PORT = process.env.PORT || 5000;
+const PORT = 5001;
 
 connectDB();
 app.listen(PORT, () => {
